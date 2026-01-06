@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-headless
+  namespace: statefulset-lab
+spec:
+  # הופך את ה-Service ל-Headless. לא מוקצית כתובת IP וירטואלית.
+  clusterIP: None
+  selector:
+    # יתאים ל-Pods שה-StatefulSet ייצור בהמשך
+    app: nginx-stateful
+  ports:
+  - port: 80
+    name: web # פורט עם שם הכרחי לזיהוי שירותים ב-StatefulSets
